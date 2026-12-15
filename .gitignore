@@ -1,0 +1,15 @@
+# macOS
+.DS_Store
+
+# Build artifacts
+build/
+*.app/
+*.zip
+*.dSYM/
+
+# Swift / Xcode
+.build/
+.swiftpm/
+*.xcodeproj/xcuserdata/
+*.xcworkspace/xcuserdata/
+DerivedData/
