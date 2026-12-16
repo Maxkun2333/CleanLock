@@ -492,7 +492,9 @@ final class InputLockManager: ObservableObject {
             .disableCursorLocationAssistance
         ]
         if #available(macOS 27.0, *) {
-            options.insert(.disableScreenCornerInteractions)
+            // NSApplicationPresentationDisableScreenCornerInteractions (1 << 15),
+            // constructed by rawValue so older macOS SDKs (e.g. GitHub Actions macos-latest) compile cleanly.
+            options.insert(NSApplication.PresentationOptions(rawValue: 1 << 15))
         }
         NSApp.presentationOptions = options
     }
